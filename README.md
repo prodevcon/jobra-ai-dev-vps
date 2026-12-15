@@ -1,5 +1,7 @@
 # Jobra AI-Dev
 
+Jobra AI-Dev ist eine eigenständig installierbare Entwicklungsumgebung für die Arbeit mit KI-Agenten. Sie ist aus meiner privaten Entwicklungsumgebung entstanden. Weil sich viele Menschen aus meiner Community eine solche Umgebung gewünscht haben, stelle ich diese Fassung zur Verfügung. Sie ist eine eigenständige Version und bildet nicht meine vollständige private Umgebung ab.
+
 Mit Jobra AI-Dev vergibst du Aufgaben für deine Git-Projekte auf einem Kanban-Board im Browser. Über [T3 Code](https://github.com/pingdotgg/t3code) bearbeiten Codex, Claude Code oder Antigravity deine Aufträge. Auf Wunsch prüft ein zweiter Agent die Änderungen, bevor du sie abnimmst oder Nacharbeit anforderst.
 
 [Linux](docs/installation.md) · [Windows mit WSL 2](docs/windows.md) · [Hostinger Docker Manager](docs/hostinger.md) · [Erste Aufgabe ausprobieren](hub/README.md#erster-test-mit-projekt-a)
