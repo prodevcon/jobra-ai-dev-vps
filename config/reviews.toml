@@ -1,0 +1,22 @@
+# Links steht die T3-Anbieter-ID, optional mit /Modellname für eine Ausnahme.
+# Rechts steht Anbieter-ID/Modellname. Modellnamen genau wie in T3 schreiben.
+# Eine Modellregel geht der Anbieterregel vor. Die Auswahl pro Aufgabe hat Vorrang.
+
+# Standard je Anbieter
+codex = "claudeAgent/Claude Opus 5.5"
+claudeAgent = "codex/GPT-6.3-Astra"
+antigravity = "codex/GPT-6.3-Astra"
+
+# Codex
+"codex/GPT-6.3-Astra" = "claudeAgent/Claude Fable 5.2"
+"codex/GPT-6.2-Astra" = "claudeAgent/Claude Fable 5.2"
+"codex/GPT-6-Luna" = "claudeAgent/Claude Sonnet 5.5"
+
+# Claude
+"claudeAgent/Claude Sonnet 5.5" = "codex/GPT-6.2-Sol"
+"claudeAgent/Claude Haiku 5.5" = "codex/GPT-6.2-Sol"
+
+# Antigravity
+"antigravity/Gemini 4 Carbon" = "claudeAgent/Claude Opus 5.5"
+"antigravity/Gemini 4 Hydrogen" = "codex/GPT-6.2-Sol"
+"antigravity/Claude Sonnet 5.5" = "codex/GPT-6.2-Sol"

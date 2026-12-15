@@ -1,0 +1,39 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - run: pip install pyyaml
+      - name: WSL-Auswahl mit simulierten Windows-Befehlen prüfen
+        shell: pwsh
+        run: ./tests/setup-wsl.ps1
+      - name: Compose-Beispiel ohne lokale Konfiguration prüfen
+        shell: bash
+        run: docker compose --env-file .env.example -f compose.yaml config --format json | python3 scripts/check-compose.py
+      - name: Compose mit Tailscale prüfen
+        shell: bash
+        env:
+          AIDEV_HUB_USERS: person@example.invalid
+          AIDEV_HUB_HOSTS: hub,demo.example.invalid
+          AIDEV_T3_URL: https://demo.example.invalid:8443
+        run: docker compose --env-file .env.example -f compose.yaml --profile tailscale config --format json | python3 scripts/check-compose.py
+      - run: python3 -m unittest discover -s tests
+      - run: node --test tests/*.test.cjs
+      - run: go test config/egress.go config/egress_test.go
+      - run: go test config/local/main.go config/local/main_test.go

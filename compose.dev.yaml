@@ -1,0 +1,18 @@
+# Local UI development only. The deployment renderer reads compose.yaml alone.
+services:
+  hub:
+    environment:
+      HUB_UI_DEV: "1"
+    volumes:
+      - type: bind
+        source: ./hub/static
+        target: /app/static
+        read_only: true
+        bind:
+          create_host_path: false
+    configs:
+      - source: ui_reload
+        target: /run/ui-reload.js
+configs:
+  ui_reload:
+    file: ./config/ui-reload.js

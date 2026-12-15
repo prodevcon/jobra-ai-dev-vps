@@ -1,0 +1,6 @@
+# Linux interpreters need LF shebangs even when Git for Windows uses autocrlf.
+*.sh text eol=lf
+*.py text eol=lf
+# The installer verifies the exact bytes of the AppArmor profile.
+config/sandbox/aidev-workspace-v1 text eol=lf
+setup.ps1 text eol=crlf

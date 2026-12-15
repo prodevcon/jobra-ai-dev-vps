@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#000000">
+  <title>{{BRAND}} · Projekte</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <p id="error" class="announcement" role="alert" hidden></p>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+    <a class="brand" href="/" aria-label="{{BRAND}} Startseite"><span class="brand-mark"><img src="/static/logo.svg" alt="" width="32" height="32"></span><span>{{BRAND}}<span class="brand-sub">Workspace</span></span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="sidebar-content"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    <button class="nav-collapse" id="nav-collapse" type="button" aria-label="Navigation einklappen" aria-expanded="true" title="Navigation einklappen"><span aria-hidden="true">«</span></button>
+    </div>
+    <div class="sidebar-content" id="sidebar-content">
+    <nav aria-label="Aufgaben und Projekte">
+      <div class="sidebar-label">Aufgaben</div>
+      <button class="nav-item" id="tasks-nav" type="button" title="Alle Aufgaben" aria-pressed="false"><span><span class="nav-icon" aria-hidden="true">☑</span><span class="nav-text">Alle Aufgaben</span></span><span id="tasks-count" class="count">–</span></button>
+      <button class="nav-item" id="running-nav" type="button" title="In Arbeit" aria-pressed="false"><span><span class="nav-icon" aria-hidden="true">◉</span><span class="nav-text">In Arbeit</span></span><span id="running-count" class="count">–</span></button>
+      <button class="nav-item" id="archive-nav" type="button" title="Aufgaben-Archiv" aria-pressed="false"><span><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-text">Archiv</span></span><span id="archive-count" class="count">–</span></button>
+      <div class="sidebar-label groups-label">Arbeitsplatz</div>
+      <button class="nav-item active" id="all-projects" type="button" title="Alle Projekte" aria-pressed="true"><span><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-text">Alle Projekte</span></span><span id="all-count" class="count">–</span></button>
+      <button class="nav-item" id="recent" type="button" title="Zuletzt bearbeitet" aria-pressed="false"><span><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-text">Zuletzt bearbeitet</span></span><span id="recent-count" class="count">0</span></button>
+      <button class="nav-item" id="favorites" type="button" title="Meine Favoriten" aria-pressed="false"><span><span class="nav-icon" aria-hidden="true">☆</span><span class="nav-text">Meine Favoriten</span></span><span id="favorite-count" class="count">0</span></button>
+      <div class="sidebar-label groups-label">Bereiche</div>
+      <div id="groups" class="groups"></div>
+    </nav>
+    <div class="sidebar-bottom"><span class="connection-dot" id="connection-dot"></span><span id="connection">Verbinde …</span></div>
+    </div>
+  </aside>
+  <button class="menu-backdrop" id="menu-backdrop" type="button" aria-label="Navigation schließen" tabindex="-1" hidden></button>
+
+  <main>
+    <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> <b id="workspace-section">Projekte</b></span><div class="topbar-actions"><a class="launch" id="open-ai" href="/" target="_blank" rel="noopener noreferrer" title="T3 in einem neuen Tab öffnen" hidden>T3 öffnen ↗</a><button class="help-button" id="help-open" type="button">Verbindungshilfe</button></div></header>
+    <section class="intro">
+      <div><h1 id="heading">Alle Projekte</h1><p><span id="summary">Projektordner werden geladen</span></p></div>
+      <button class="refresh" id="refresh" type="button" aria-label="Projektliste aktualisieren" title="Aktualisieren">↻</button>
+    </section>
+    <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Projekt suchen …" autocomplete="off" aria-label="Projekte durchsuchen"><kbd>/</kbd></label><span id="shown-count" class="shown-count"></span><div class="view-switch" role="group" aria-label="Ansicht"><button id="view-grid" type="button" aria-pressed="true" title="Kachelansicht" aria-label="Kachelansicht">▦ <span>Kacheln</span></button><button id="view-list" type="button" aria-pressed="false" title="Listenansicht" aria-label="Listenansicht">☷ <span>Liste</span></button></div></div>
+    <p id="order-status" class="order-status" role="status" aria-live="polite"></p>
+    <div id="cards" class="cards" aria-label="Projekte" aria-busy="true"></div>
+    <section id="board" class="tb" aria-label="Aufgaben-Board" aria-busy="true" hidden></section>
+    <section id="empty" class="empty" hidden><h2 id="empty-heading">Keine Treffer</h2><p id="empty-text">Kein Projekt passt zu deiner Suche.</p><a class="launch" id="empty-projects" target="_blank" rel="noopener noreferrer" hidden>Projekte in T3 verwalten ↗</a><button id="reset" type="button">Alle Projekte anzeigen</button></section>
+    <footer><span id="updated">Warte auf Projektliste</span><span id="catalog-note">Automatische Aktualisierung alle 45 s</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="task-tools" class="tb-dialog" aria-label="T3-Modelle und Werkzeuge"></dialog>
+  <dialog id="task-form" class="tb-dialog" aria-label="Aufgabe erfassen"></dialog>
+  <dialog id="task-detail" class="tb-dialog" aria-label="Aufgabe"></dialog>
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <div class="dialog-heading"><h2 id="welcome-title">Willkommen bei {{BRAND}}</h2><button id="welcome-close" type="button" aria-label="Einführung schließen">×</button></div>
+    <p>Dein Hub läuft. In drei Schritten bereitest du die erste Aufgabe vor.</p>
+    <ol>
+      <li><strong>Gerät mit T3 verbinden</strong>
+        <p>Die Kopplung öffnet die T3-Einrichtung in einem neuen Tab. Ist dieses Gerät schon gekoppelt, gehe direkt zu Schritt 2.</p>
+        <button type="button" class="tb-btn tb-btn-back" id="welcome-pair">Gerät koppeln ↗</button>
+        <span id="welcome-pair-status" role="status"></span>
+      </li>
+      <li><strong>Modellanbieter einrichten</strong>
+        <p>Wähle in T3 Codex, Claude Code, Antigravity oder einen anderen Anbieter. Folge der Einrichtung und kehre nach der Anmeldung hierher zurück.</p>
+        <a class="launch" id="welcome-t3" target="_blank" rel="noopener noreferrer">T3-Einrichtung öffnen ↗</a>
+        <span id="welcome-model" role="status"></span>
+      </li>
+      <li><label for="welcome-project"><strong>Erstes Projekt wählen</strong></label>
+        <select id="welcome-project"></select>
+        <a class="launch" id="welcome-create" target="_blank" rel="noopener noreferrer" hidden>Projekte in T3 verwalten ↗</a>
+        <p id="welcome-hint"></p>
+        <button type="button" class="tb-btn tb-btn-plain" id="welcome-refresh">Erneut prüfen</button>
+      </li>
+    </ol>
+    <div class="welcome-footer">
+      <button type="button" class="tb-btn tb-btn-plain" id="welcome-later">Später</button>
+      <button type="button" class="tb-btn tb-btn-primary" id="welcome-task" disabled>Erste Aufgabe vorbereiten</button>
+    </div>
+  </dialog>
+  <dialog id="help" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">So arbeitest du mit dem Hub</h2><button id="help-close" type="button" aria-label="Hilfe schließen">×</button></div>
+    <button type="button" class="tb-btn tb-btn-plain" id="welcome-open" hidden>Erste Schritte</button>
+    <p><strong>Zugang</strong><br><span id="help-access">Der Fernzugriff erfolgt über den privaten Tailscale-Zugang mit Anmeldung.</span></p>
+    <p><strong>Arbeitsumgebung</strong><br>„T3 öffnen“ erscheint, wenn der Betreiber eine Arbeitsumgebung eingetragen hat. Beim ersten Aufruf muss der Browser dort eventuell gekoppelt werden.</p>
+    <button type="button" id="help-tools" class="tb-btn tb-btn-plain" aria-haspopup="dialog" aria-controls="task-tools" hidden>T3-Modelle und Werkzeuge</button>
+    <p id="pair-device" hidden><button type="button" class="tb-btn tb-btn-back" id="pair-start">Dieses Gerät mit T3 koppeln</button> <span id="pair-status" role="status"></span></p>
+    <p id="help-t3-client" hidden><strong>Vorhandene T3-Code-App verbinden</strong><br>Erstelle in T3 im Browser unter „Settings → Sharing &amp; access → Authorized clients“ einen Einmallink. Wähle in der Desktop-App „Settings → Environments → Add environment → Remote link“ und füge den Link in „Host“ ein.</p>
+    <p><strong>Aufgaben</strong><br>Mit dem Häkchen „Ponytail“ aktivierst du Full für diesen Auftrag. Wenn du ein Review wählst, prüft ein zweiter Agent mit Ponytail Review. Nach der ersten Runde kann er einmal Nacharbeit anfordern. Nach spätestens zwei Prüfungen entscheidest du unter „Zum Prüfen“. Rückfragen und Freigaben bearbeitest du im verknüpften T3-Thread.</p>
+    <p><strong>Diktat</strong><br>Das Mikrofon erscheint nur in Browsern mit Spracherkennung und nur über HTTPS. Die Erkennung kann je nach Browser über einen externen Dienst laufen.</p>
+    <p><strong>Ansicht und Reihenfolge</strong><br>Bereich, Suche und Ansicht bleiben über die Adresse beim Neuladen erhalten. Am Punktgriff ziehen oder mit den Pfeilen sortieren. „Meine Favoriten“ hat eine eigene Reihenfolge. Favoriten und Sortierung gelten für alle Geräte mit Zugang.</p>
+  </dialog>
+</body>
+</html>

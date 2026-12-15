@@ -1,0 +1,33 @@
+# Opt-in access for a single computer. The private Hub network stays internal.
+services:
+  hub:
+    environment:
+      HUB_LOCAL_ORIGIN: http://127.0.0.1:${AIDEV_LOCAL_PORT:?missing local Hub port}
+      # T3 treats a literal loopback address as sharing the CLI's callback port.
+      # Override old local .env URLs too, without changing the published interface.
+      HUB_T3_URL: http://t3.localhost:${AIDEV_LOCAL_T3_PORT:?missing local T3 port}
+  local-access:
+    build:
+      context: ./config/local
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 96m
+    pids_limit: 48
+    depends_on:
+      hub: {condition: service_healthy}
+      workspace: {condition: service_healthy}
+    networks: [internal, egress]
+    secrets: [local_password]
+    environment:
+      HUB_PORT: ${AIDEV_LOCAL_PORT:?missing local Hub port}
+      # Not secret. Older installations without the setting keep the former fixed name.
+      LOCAL_USER: ${AIDEV_LOCAL_USER:-aidev}
+      T3_PORT: ${AIDEV_LOCAL_T3_PORT:?missing local T3 port}
+    ports:
+      - "127.0.0.1:${AIDEV_LOCAL_PORT:?missing local Hub port}:8080"
+      - "127.0.0.1:${AIDEV_LOCAL_T3_PORT:?missing local T3 port}:3773"
+secrets:
+  local_password:
+    file: ./secrets/local_password

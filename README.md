@@ -1,0 +1,55 @@
+# Jobra AI-Dev
+
+Mit Jobra AI-Dev vergibst du Aufgaben für deine Git-Projekte auf einem Kanban-Board im Browser. Über [T3 Code](https://github.com/pingdotgg/t3code) bearbeiten Codex, Claude Code oder Antigravity deine Aufträge. Auf Wunsch prüft ein zweiter Agent die Änderungen, bevor du sie abnimmst oder Nacharbeit anforderst.
+
+[Linux](docs/installation.md) · [Windows mit WSL 2](docs/windows.md) · [Hostinger Docker Manager](docs/hostinger.md) · [Erste Aufgabe ausprobieren](hub/README.md#erster-test-mit-projekt-a)
+
+![Aufgabenboard mit Entwürfen, laufender Arbeit, Agent-Reviews, offenen Befunden und erledigten Aufgaben](docs/screenshots/aufgabenboard.png)
+
+*Die Vorschau zeigt erfundene Projekte und Aufgaben. Agentenmeldungen und Reviews sind simuliert.*
+
+<details>
+<summary>▶ Vom Direktstart bis zur Abnahme · GIF, 32 Sekunden</summary>
+
+Ein Agent baut einen Tourenfilter, ein zweiter prüft die Änderung. Unter **Zum Prüfen** öffnest du beide Berichte und kannst Nacharbeit anfordern oder die Aufgabe abschließen.
+
+![Aufgabe 29 startet direkt. Der Verlauf zeigt die Arbeit am Filter und die Prüfung der Zeitgrenze. Nach drei bestandenen Tests und positivem Review wird die Aufgabe manuell abgeschlossen.](docs/screenshots/aufgabenablauf.gif)
+
+</details>
+
+**Weitere Ansichten** · [Projekte](hub/README.md#projekte-und-modelle) · [Neue Aufgabe](hub/README.md#eine-aufgabe-starten) · [Ergebnis und Review](hub/README.md#berichte-lesen) · [Auf dem Smartphone](hub/README.md#auf-dem-smartphone)
+
+## Schnellstart
+
+Kopiere auf GitHub unter **Code → HTTPS** die Adresse und ersetze damit `<Repository-URL>`. Öffne ein Terminal oder unter Windows PowerShell.
+
+~~~sh
+git clone '<Repository-URL>' jobra-ai-dev
+cd jobra-ai-dev
+~~~
+
+| System | Einrichtung starten |
+|---|---|
+| [Linux mit Docker und Python 3](docs/installation.md) | `./setup.sh` |
+| [Windows mit WSL 2 und Docker Desktop](docs/windows.md) | `.\setup.ps1` |
+
+Wähle für den ersten Test die **Beispielprojekte** und **Nur dieser PC**. Öffne die angezeigte Adresse und melde dich mit deinem gewählten Benutzernamen (Vorgabe `aidev`) und Passwort an. Der Hub führt dich bis zur ersten Aufgabe. Für den Zugriff von anderen Geräten wählst du **Tailscale**. Für den [Hostinger Docker Manager](docs/hostinger.md) gibt es einen eigenen Ablauf.
+
+Jobra AI-Dev ist kostenlos. Für Aufgaben und Reviews brauchst du ein Konto mit verfügbarem Kontingent oder Guthaben beim jeweiligen Modellanbieter.
+
+> [!IMPORTANT]
+> Alle Agenten teilen sich die Projekte und Anmeldungen. Reguläre Aufgaben haben standardmäßig Vollzugriff. Der erste Aufgabenvorschlag verwendet **Mit Freigaben**. Prüfe die [Zugriffsrechte und Grenzen](docs/betrieb.md#einordnung-und-grenzen), bevor du eigene Repositories einbindest.
+
+## Dokumentation
+
+| Anleitung | Inhalt |
+|---|---|
+| [Hub bedienen](hub/README.md) | Aufgaben mit Anhängen starten, Reviews lesen und [Wartezeiten klären](hub/README.md#wenn-eine-aufgabe-wartet) |
+| [Vorhandene T3-Code-App verbinden](docs/t3-client.md) | Jobra AI-Dev über Tailscale als weitere Umgebung unter Windows oder Linux hinzufügen |
+| [Workspace einrichten](docs/workspace.md) | Git-Projekte einbinden und die [mitgelieferten Skills und MCP-Server](docs/workspace.md#skills-regeln-und-mcp) anpassen |
+| [Betrieb und Updates](docs/betrieb.md) | Architektur verstehen, Daten sichern und die Installation aktualisieren |
+| [Mitentwickeln](AGENTS.md) | Arbeitsregeln, [lokale Entwicklung und Tests](docs/betrieb.md#lokale-entwicklung) |
+
+## Lizenz und Herkunft
+
+**Jonat Brander (prodevcon)** · [MIT-Lizenz](LICENSE) · [Herkunft und Lizenzen der Komponenten](docs/lizenzen.md)
