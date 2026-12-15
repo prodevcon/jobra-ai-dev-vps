@@ -51,6 +51,15 @@ Bei einem privaten Git-Server kannst du in PowerShell auch per SSH klonen, etwa 
 
 ## Wenn es hakt
 
+- **Der Zielordner in Ubuntu gehört zu einer anderen Git-Quelle oder ist bereits belegt.** Der Starthelfer übernimmt ihn nicht. Öffne Ubuntu mit `wsl.exe -d Ubuntu` (ersetze `Ubuntu` bei Bedarf durch deine Distribution) und klone das Repository in einen anderen, noch freien Ordner. Starte dort die Einrichtung:
+
+  ~~~bash
+  mkdir -p ~/src
+  git clone https://github.com/prodevcon/jobra-ai-dev-vps.git ~/src/jobra-ai-dev-vps
+  cd ~/src/jobra-ai-dev-vps && ./setup.sh
+  ~~~
+
+  Dafür braucht Git in Ubuntu Zugriff auf das private GitHub-Repository. Ist auch dieser Ordner belegt, wähle einen anderen Namen. Eine vorhandene Installation bleibt unverändert; verwende für die neue einen eigenen Installationsnamen.
 - **Nach dem Update fragt T3 nach einer Kopplung.** Schließe alte T3-Tabs und lade den Hub neu. Wähle **Verbindungshilfe → Dieses Gerät mit T3 koppeln**. Der Browser braucht für den neuen Namen `t3.localhost` eine eigene Kopplung. Aktualisiere gespeicherte T3-Lesezeichen. Die bisherigen Projekte und Anbieterprofile bleiben erhalten.
 - **Codex öffnet eine unerreichbare Adresse auf Port 1455.** Brich den Versuch ab und starte die [Anbieteranmeldung im Hub](installation.md#lokale-anbieteranmeldung) erneut. Bei der Terminal-Option verwende `codex login --device-auth`.
 - Mit [`wsl.exe --list --verbose`](https://learn.microsoft.com/de-de/windows/wsl/basic-commands) prüfst du Name und Version. Mit `.\setup.ps1 -Distribution Ubuntu-24.04` kannst du eine vorhandene Distribution direkt wählen.

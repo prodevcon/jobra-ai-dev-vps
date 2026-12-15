@@ -48,8 +48,22 @@ else
     git clone --no-local --single-branch -- "$PWD" "$target"
     git -C "$target" remote set-url origin "$origin"
   fi
-  if [ -L "$target" ] || [ ! -d "$target/.git" ] || [ "$(git -C "$target" remote get-url origin)" != "$origin" ]; then
-    echo "Bitte das Ziel $target in $distro prüfen. Keine fremde Installation übernehmen." >&2
+  if [ -L "$target" ]; then
+    problem='Der Zielordner ist ein symbolischer Link.'
+  elif [ ! -e "$target" ]; then
+    problem='Der Zielordner existiert noch nicht. Starte zuerst die Einrichtung ohne -Action.'
+  elif [ ! -d "$target/.git" ]; then
+    problem='Der Zielordner existiert bereits, enthält aber keinen eigenen .git-Ordner.'
+  elif [ "$(git -C "$target" remote get-url origin 2>/dev/null || true)" != "$origin" ]; then
+    problem='Der Zielordner gehört zu einer anderen Git-Quelle oder hat kein origin-Remote.'
+  else
+    problem=''
+  fi
+  if [ -n "$problem" ]; then
+    echo "Einrichtung in $distro abgebrochen: $problem" >&2
+    echo "Ziel: $target" >&2
+    echo 'Der vorhandene Ordner wird nicht verändert. Für eine neue Installation kannst du das Repository in Ubuntu in einen anderen Ordner klonen und dort ./setup.sh starten.' >&2
+    echo 'Anleitung: docs/windows.md → Wenn es hakt.' >&2
     exit 1
   fi
 fi
