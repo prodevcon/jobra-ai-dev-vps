@@ -11,7 +11,7 @@ Du hast T3 Code bereits auf dem PC? [Verbinde die vorhandene App mit dem Server]
 
 ## In PowerShell starten
 
-Öffne PowerShell in deinem Benutzerordner. Das Repository ist derzeit privat; zum Klonen und für Updates brauchst du einen berechtigten GitHub-Zugang, auch in der gewählten WSL-Distribution.
+Öffne PowerShell in deinem Benutzerordner. Für das Klonen und Aktualisieren über HTTPS brauchst du weder in Windows noch in WSL ein GitHub-Konto.
 
 ~~~powershell
 git clone https://github.com/prodevcon/jobra-ai-dev-vps.git jobra-ai-dev
@@ -59,7 +59,7 @@ Bei einem privaten Git-Server kannst du in PowerShell auch per SSH klonen, etwa 
   cd ~/src/jobra-ai-dev-vps && ./setup.sh
   ~~~
 
-  Dafür braucht Git in Ubuntu Zugriff auf das private GitHub-Repository. Ist auch dieser Ordner belegt, wähle einen anderen Namen. Eine vorhandene Installation bleibt unverändert; verwende für die neue einen eigenen Installationsnamen.
+  Ist auch dieser Ordner belegt, wähle einen anderen Namen. Verwende für die neue Installation einen eigenen Namen. Die vorhandene Installation bleibt unverändert.
 - **Nach dem Update fragt T3 nach einer Kopplung.** Schließe alte T3-Tabs und lade den Hub neu. Wähle **Verbindungshilfe → Dieses Gerät mit T3 koppeln**. Der Browser braucht für den neuen Namen `t3.localhost` eine eigene Kopplung. Aktualisiere gespeicherte T3-Lesezeichen. Die bisherigen Projekte und Anbieterprofile bleiben erhalten.
 - **Codex öffnet eine unerreichbare Adresse auf Port 1455.** Brich den Versuch ab und starte die [Anbieteranmeldung im Hub](installation.md#lokale-anbieteranmeldung) erneut. Bei der Terminal-Option verwende `codex login --device-auth`.
 - Mit [`wsl.exe --list --verbose`](https://learn.microsoft.com/de-de/windows/wsl/basic-commands) prüfst du Name und Version. Mit `.\setup.ps1 -Distribution Ubuntu-24.04` kannst du eine vorhandene Distribution direkt wählen.

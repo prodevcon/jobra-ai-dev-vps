@@ -23,7 +23,10 @@ Ein Agent baut einen Tourenfilter, ein zweiter prüft die Änderung. Unter **Zum
 
 ## Schnellstart
 
-Öffne ein Terminal oder unter Windows PowerShell. Das Repository ist derzeit privat; zum Klonen brauchst du einen berechtigten GitHub-Zugang.
+> [!WARNING]
+> **Community-Alpha.** Starte mit den Beispielprojekten und wähle **Mit Freigaben**. Reguläre Aufgaben haben standardmäßig **Vollzugriff**. Alle Agenten teilen sich Projekte und Anmeldungen. Verwende zum Ausprobieren eine getrennte Umgebung ohne vertrauliche Daten. Lies vor dem Einbinden eigener Repositories die [Zugriffsrechte und Grenzen](docs/betrieb.md#einordnung-und-grenzen).
+
+Öffne ein Terminal oder unter Windows PowerShell. Zum Klonen über HTTPS brauchst du kein GitHub-Konto.
 
 ~~~sh
 git clone https://github.com/prodevcon/jobra-ai-dev-vps.git jobra-ai-dev
@@ -39,8 +42,7 @@ Wähle für den ersten Test die **Beispielprojekte** und **Nur dieser PC**. Öff
 
 Jobra AI-Dev ist kostenlos. Für Aufgaben und Reviews brauchst du ein Konto mit verfügbarem Kontingent oder Guthaben beim jeweiligen Modellanbieter.
 
-> [!IMPORTANT]
-> Alle Agenten teilen sich die Projekte und Anmeldungen. Reguläre Aufgaben haben standardmäßig Vollzugriff. Der erste Aufgabenvorschlag verwendet **Mit Freigaben**. Prüfe die [Zugriffsrechte und Grenzen](docs/betrieb.md#einordnung-und-grenzen), bevor du eigene Repositories einbindest.
+Wenn etwas hakt, [öffne ein Issue](https://github.com/prodevcon/jobra-ai-dev-vps/issues/new) mit Betriebssystem, Installationsweg und den Schritten zum Nachstellen. Entferne Zugangsdaten und private Projektinformationen aus Screenshots und Protokollen.
 
 ## Dokumentation
 
