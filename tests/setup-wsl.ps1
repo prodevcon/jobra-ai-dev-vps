@@ -66,3 +66,5 @@ Test-JobraSelection @('docker-desktop') '' -Answer 'n'
 Test-JobraSelection @('docker-desktop') 'Ubuntu/setup' -Answer 'j'
 Test-JobraSelection @() '' -Broken $true -Failure 'abgefragt'
 Write-Host 'WSL selection tests passed'
+# The final simulated failure leaves LASTEXITCODE at 1, which Actions would propagate.
+exit 0
