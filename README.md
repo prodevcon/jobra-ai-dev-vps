@@ -21,10 +21,10 @@ Ein Agent baut einen Tourenfilter, ein zweiter prüft die Änderung. Unter **Zum
 
 ## Schnellstart
 
-Kopiere auf GitHub unter **Code → HTTPS** die Adresse und ersetze damit `<Repository-URL>`. Öffne ein Terminal oder unter Windows PowerShell.
+Öffne ein Terminal oder unter Windows PowerShell. Das Repository ist derzeit privat; zum Klonen brauchst du einen berechtigten GitHub-Zugang.
 
 ~~~sh
-git clone '<Repository-URL>' jobra-ai-dev
+git clone https://github.com/prodevcon/jobra-ai-dev-vps.git jobra-ai-dev
 cd jobra-ai-dev
 ~~~
 

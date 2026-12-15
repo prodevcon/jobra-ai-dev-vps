@@ -6,10 +6,10 @@
 
 Du brauchst Git, Python 3.9 oder neuer und eine laufende [Docker Engine](https://docs.docker.com/engine/install/) mit Compose ab v2. Für **Nur dieser PC** ist [Engine 28 oder neuer](https://docs.docker.com/engine/network/port-publishing/) erforderlich. Verwende einen normalen Benutzer mit Zugriff auf Docker. Rootless Docker und `userns-remap` eignen sich für diese Installation nicht.
 
-Kopiere die GitHub-Adresse unter **Code → HTTPS** und ersetze damit `<Repository-URL>`. Führe diese Befehle auf dem Rechner aus, auf dem Docker läuft.
+Führe diese Befehle auf dem Rechner aus, auf dem Docker läuft. Das Repository ist derzeit privat; zum Klonen brauchst du einen berechtigten GitHub-Zugang.
 
 ~~~sh
-git clone '<Repository-URL>' jobra-ai-dev
+git clone https://github.com/prodevcon/jobra-ai-dev-vps.git jobra-ai-dev
 cd jobra-ai-dev
 ./setup.sh
 ~~~

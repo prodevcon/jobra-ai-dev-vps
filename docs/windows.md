@@ -11,10 +11,10 @@ Du hast T3 Code bereits auf dem PC? [Verbinde die vorhandene App mit dem Server]
 
 ## In PowerShell starten
 
-Kopiere auf GitHub unter **Code → HTTPS** die Adresse des Repositorys und ersetze damit `<Repository-URL>`. Öffne PowerShell in deinem Benutzerordner.
+Öffne PowerShell in deinem Benutzerordner. Das Repository ist derzeit privat; zum Klonen und für Updates brauchst du einen berechtigten GitHub-Zugang, auch in der gewählten WSL-Distribution.
 
 ~~~powershell
-git clone '<Repository-URL>' jobra-ai-dev
+git clone https://github.com/prodevcon/jobra-ai-dev-vps.git jobra-ai-dev
 cd jobra-ai-dev
 .\setup.ps1
 ~~~
